@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع عبدالله الإسلامي - تصميم جديد كليًا</title>
+
+    <style>
+        /* الخطوط المحلية (Self-Hosted Fonts)
+           ***** هام جداً: لكي تظهر الخطوط، يجب عليك تحميل هذه الخطوط من Google Fonts
+           ***** ووضع ملفاتها (بصيغتي WOFF2 و TTF) في مجلد باسم "fonts"
+           ***** في نفس مستوى هذا الملف HTML.
+           ***** وتأكد من أن مسارات الملفات وأسمائها هنا مطابقة لملفاتك الفعلية.
+        */
+        @font-face {
+            font-family: 'Amiri';
+            src: url('fonts/Amiri-Regular.woff2') format('woff2'),
+                 url('fonts/Amiri-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Amiri';
+            src: url('fonts/Amiri-Bold.woff2') format('woff2'),
+                 url('fonts/Amiri-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Scheherazade New';
+            src: url('fonts/ScheherazadeNew-Regular.woff2') format('woff2'),
+                 url('fonts/ScheherazadeNew-Regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+        }
+        @font-face {
+            font-family: 'Scheherazade New';
+            src: url('fonts/ScheherazadeNew-Bold.woff2') format('woff2'),
+                 url('fonts/ScheherazadeNew-Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Lateef';
+            src: url('fonts/Lateef-Regular.woff2') format('woff2'),
+                 url('fonts/Lateef-Regular.ttf') format('truetype');
+            font-weight: 400; /* Lateef usually has one weight */
+            font-style: normal;
+        }
+
+        /* الخطوط */
+        body {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f8ff; /* خلفية أزرق فاتح جداً */
+            color: #333;
+            line-height: 1.8;
+            overflow-x: hidden;
+            overflow-y: scroll;
+        }
+
+        /* شريط التمرير المخصص (للمتصفحات المبنية على WebKit مثل كروم وسفاري) */
+        body::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        body::-webkit-scrollbar-track {
+            background: #e0f2f7; /* خلفية المسار */
+            border-radius: 10px;
+        }
+
+        body::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #2C3E50, #34495E); /* لون رمادي أزرق داكن للمقبض */
+            border-radius: 10px;
+            border: 3px solid #e0f2f7;
+        }
+
+        body::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #1A252E, #2C3E50);
+        }
+
+        /* شريط التمرير المخصص (لفايرفوكس) */
+        body {
+            scrollbar-width: thin;
+            scrollbar-color: #2C3E50 #e0f2f7;
+        }
+
+        /* الزخرفة الإسلامية (خلفية بيضاء بنقوش فضية خافتة) */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="%23e6e6e6" fill-opacity="0.6" fill-rule="evenodd"%3E%3Cpath d="M0 0h30v30H0V0zm30 30h30v30H30V30z"/%3E%3C/g%3E%3C/svg%3E');
+            opacity: 0.8;
+            z-index: -1;
+        }
+
+        /* الهيدر (الرأس) */
+        header {
+            background: linear-gradient(to right, #2C3E50, #34495E); /* أزرق داكن / رمادي جذاب */
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            position: relative;
+            z-index: 2;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.5em;
+            font-family: 'Scheherazade New', serif;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* المحتوى الرئيسي */
+        main {
+            padding: 50px 25px;
+            max-width: 950px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        main p {
+            font-size: 1.15em;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        /* تباعد الاقسام بشكل عام في التصميم الجديد */
+        .section-content {
+            margin-bottom: 80px;
+            padding-bottom: 50px;
+            border-bottom: 1px dashed #cfe2f3;
+            animation: slideIn 0.8s ease-out;
+        }
+        .section-content:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .section-content:nth-child(even) {
+             animation: slideInRight 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        main h2 {
+            color: #2C3E50; /* أزرق داكن للعناوين الفرعية */
+            font-size: 2.8em;
+            margin-bottom: 35px;
+            border-bottom: 3px solid #2C3E50;
+            display: inline-block;
+            padding-bottom: 15px;
+            font-family: 'Scheherazade New', serif;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        main h2::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 3px;
+            background-color: #34495E; /* أزرق داكن أغمق قليلاً تحت الخط */
+            border-radius: 5px;
+        }
+
+        /* تصميم الأذكار والأدعية (فقاعات الكلمات مع ورود زرقاء خافتة) */
+        .azkar-list, .dua-list {
+            text-align: right;
+            padding: 0 25px;
+        }
+
+        .azkar-item, .dua-item {
+            background-color: #ffffff;
+            border: 1px solid #e9ecef;
+            border-radius: 15px; /* حواف أكثر دائرية */
+            padding: 30px; /* padding أكبر */
+            margin-bottom: 30px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1); /* ظل أوضح */
+            line-height: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .azkar-item::before, .dua-item::before {
+            content: ''; /* إزالة الأيقونة النصية والاعتماد على خلفية SVG بسيطة */
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100px; /* حجم الزخرفة */
+            height: 100px;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"%3E%3Cpath fill="%23EBF5F8" d="M50 0L61.8 38.2L100 40L70 61.8L76.4 100L50 76.4L23.6 100L28 61.8L0 40L38.2 38.2Z"/%3E%3C/svg%3E'); /* شكل نجمة إسلامية خافتة */
+            background-repeat: no-repeat;
+            background-size: contain;
+            opacity: 0.7; /* خافتة جداً */
+            transform: rotate(20deg); /* زاوية بسيطة */
+            z-index: 0;
+        }
+        .azkar-item:hover, .dua-item:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .azkar-item .azkar-text, .dua-item .dua-text {
+            font-weight: bold;
+            color: #2C3E50; /* أزرق داكن */
+            margin-bottom: 15px;
+            font-size: 1.5em; /* حجم أكبر */
+            font-family: 'Lateef', cursive;
+            position: relative;
+            z-index: 1;
+        }
+
+        .azkar-item .azkar-repetition, .dua-item .dua-repetition {
+            font-size: 1.05em;
+            color: #7F8C8D; /* رمادي متوسط */
+            margin-top: 15px;
+            background-color: #ECF0F1; /* رمادي فاتح جداً */
+            padding: 10px 18px;
+            border-radius: 25px; /* بيضاوية أكثر */
+            display: inline-block;
+            font-weight: bold;
+            border: 1px solid #BDC3C7; /* حد رمادي */
+            position: relative;
+            z-index: 1;
+        }
+
+        .azkar-item .azkar-source, .dua-item .dua-source {
+            font-size: 0.95em;
+            color: #95A5A6; /* رمادي غامق */
+            margin-top: 10px;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* تصميم خاص لدعاء الاستخارة */
+        .istikharah-section {
+            text-align: right;
+            padding: 0 25px;
+        }
+        .istikharah-section h3 {
+            color: #2C3E50;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Scheherazade New', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .istikharah-text {
+            background-color: #EBF5FB; /* أزرق فاتح جداً */
+            border: 2px solid #A9CCE3; /* أزرق باهت */
+            border-radius: 18px; /* حواف دائرية أكثر */
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.3em;
+            line-height: 2;
+            text-align: justify;
+            word-spacing: 2px;
+            font-family: 'Amiri', serif;
+        }
+        .istikharah-steps ol {
+            list-style: none;
+            counter-reset: my-counter;
+            text-align: right;
+            padding-right: 0;
+            font-size: 1.15em;
+            color: #555;
+        }
+        .istikharah-steps li {
+            margin-bottom: 20px;
+            background-color: #F8F9F9; /* رمادي أزرق فاتح */
+            padding: 20px;
+            border-right: 5px solid #3498DB; /* أزرق مشرق */
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: relative;
+            padding-right: 45px;
+        }
+        .istikharah-steps li::before {
+            counter-increment: my-counter;
+            content: counter(my-counter);
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #3498DB;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .istikharah-steps li strong {
+            color: #2C3E50;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* تصميم خاص لقسم القرآن الكريم */
+        .quran-container {
+            width: 100%;
+            padding: 30px;
+            border: 2px solid #add8e6;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            background-color: #f0f8ff;
+            animation: fadeInScale 1s ease-out;
+            text-align: right;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .quran-container h3 {
+            color: #2C3E50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            text-align: center;
+            font-family: 'Scheherazade New', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        .quran-container p {
+            font-size: 1.15em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        .quran-container ul {
+            list-style: disc inside;
+            padding-right: 20px;
+            margin-bottom: 20px;
+            color: #444;
+        }
+        .quran-container ul li {
+            margin-bottom: 10px;
+            font-size: 1.05em;
+        }
+        .quran-container strong {
+            color: #2C3E50;
+        }
+
+        /* الفوتر (التذييل) */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            background: linear-gradient(to left, #2C3E50, #34495E);
+            color: white;
+            box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+            font-size: 0.95em;
+        }
+
+        /* تصميم النصيحة الدينية */
+        .tip-box {
+            background: linear-gradient(to bottom right, #f8fcfc, #e0f2f7);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            border: 1px solid #d4eaf0;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .tip-box h3 {
+            color: #2C3E50;
+            font-size: 2.5em;
+            margin-bottom: 25px;
+            font-family: 'Scheherazade New', serif;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .tip-box p {
+            font-size: 1.4em;
+            color: #444;
+            line-height: 2;
+            margin-bottom: 30px;
+            font-family: 'Amiri', serif;
+        }
+
+        .tip-box .tip-source {
+            font-size: 1em;
+            color: #888;
+            font-style: italic;
+            display: block;
+            margin-top: 20px;
+        }
+
+        /* الأزرار العائمة الجديدة والمعدلة */
+        .floating-nav-buttons {
+            position: fixed;
+            top: 50%; /* الأزرار تبدأ من منتصف الشاشة عمودياً */
+            left: 0; /* تم تغييرها إلى اليسار */
+            transform: translateY(-50%); /* يضمن أن منتصف مجموعة الأزرار هو الذي يكون في منتصف الشاشة تماماً */
+            z-index: 100; /* تأكد إنها فوق باقي المحتوى */
+            display: flex;
+            flex-direction: column; /* الأزرار تكون تحت بعض */
+            gap: 5px; /* مسافة أقل بين الأزرار */
+            padding-right: 5px; /* مسافة بسيطة عن حافة الشاشة */
+            pointer-events: auto; /* التأكد من أنها قابلة للنقر */
+        }
+
+        .floating-nav-buttons a {
+            background-color: #34495E; /* لون أزرق داكن جذاب */
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px; /* تصغير الـ padding لجعل الزر أصغر */
+            border-radius: 25px; /* جعل الحواف دائرية جداً (شكل أقرب للدائرة أو البيضاوي) */
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2); /* ظل أخف */
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            font-size: 0.85em; /* تصغير حجم الخط */
+            font-weight: bold;
+            text-align: center;
+            white-space: nowrap; /* يمنع الكلمات من النزول سطر جديد */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* حد خفيف وأكثر شفافية */
+            /* إزالة الحواف الخاصة باليمين وتطبيق border-radius عام */
+        }
+
+        .floating-nav-buttons a:hover {
+            background-color: #2C3E50; /* أغمق شوي عند الوقوف عليها */
+            transform: translateX(3px); /* تتحرك شوي لليمين (لأنها على اليسار الآن) */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25); /* ظل أكبر قليلاً عند التفاعل */
+        }
+
+        /* استجابة لتصغير الشاشات (الجوالات) */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+
+            main {
+                padding: 30px 15px;
+                margin: 20px auto;
+            }
+            main h2 {
+                font-size: 2em;
+            }
+            .azkar-item, .dua-item, .istikharah-text {
+                padding: 20px;
+                font-size: 1.1em;
+            }
+            .istikharah-steps li {
+                font-size: 1em;
+                padding-right: 40px;
+            }
+            .istikharah-steps li::before {
+                width: 25px;
+                height: 25px;
+                font-size: 0.8em;
+            }
+            .quran-container {
+                padding: 20px;
+            }
+            .quran-container h3 {
+                font-size: 1.8em;
+            }
+            .quran-container p {
+                font-size: 1em;
+            }
+            .tip-box {
+                padding: 25px;
+            }
+            .tip-box h3 {
+                font-size: 1.8em;
+            }
+            .tip-box p {
+                font-size: 1.2em;
+            }
+
+            /* تعديل الأزرار العائمة للجوال */
+            .floating-nav-buttons {
+                top: 50%; /* تبقى في المنتصف أيضاً في الجوال */
+                gap: 5px; /* مسافة أقل بين الأزرار في الجوال */
+                padding-right: 3px; /* مسافة أقل عن الحافة */
+            }
+            .floating-nav-buttons a {
+                padding: 7px 10px; /* تصغير أكبر في الجوال */
+                font-size: 0.75em; /* خط أصغر شوي في الجوال */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>موقع عبدالله الإسلامي</h1>
+        </header>
+
+    <main>
+        <div class="floating-nav-buttons">
+            <a href="#welcome-section">الرئيسية</a>
+            <a href="#morning-azkar">أذكار الصباح</a>
+            <a href="#evening-azkar">أذكار المساء</a>
+            <a href="#after-prayer-azkar">أذكار بعد الصلاة</a>
+            <a href="#sleep-azkar">أذكار النوم</a>
+            <a href="#dua-relief">أدعية تفريج الهم</a>
+            <a href="#dua-healing">أدعية الشفاء</a>
+            <a href="#dua-sustenance">أدعية الرزق</a>
+            <a href="#dua-repentance">أدعية التوبة</a>
+            <a href="#istikharah">دعاء الاستخارة</a>
+            <a href="#quran-local">القرآن الكريم</a>
+        </div>
+
+        <section id="welcome-section" class="section-content">
+            <h2>أهلاً بك في موقع عبدالله الإسلامي</h2>
+            <p>نسعى لتقديم محتوى إسلامي نافع وميسر لكل مسلم ومسلمة. هنا ستجد ما يعينك على ذكر الله وقراءة الأدعية والأذكار في أي وقت ومكان.</p>
+            <p><strong>هذا العمل بنيتي ونية اختي.</strong></p>
+            <p>نتمنى أن يكون هذا الموقع عونًا لك في رحلتك الروحية وزيادة قربك من الله تعالى.</p>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: بر الوالدين</h3>
+                <p>"قال الله تعالى: ﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعۡبُدُوٓاْ إِلَّآ إِيَّاهُ وَبِٱلۡوَٰلِدَيۡنِ إِحۡسَٰنًاۚ﴾ [الإسراء: ٢٣]"</p>
+                <p>بر الوالدين من أعظم القربات وأسباب رضى الله، فلا تبخل عليهما بكلمة طيبة أو فعل حسن.</p>
+                <span class="tip-source">سورة الإسراء - آية ٢٣</span>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل الصلاة على وقتها</h3>
+                <p>"قال رسول الله ﷺ: «أَحَبُّ الأَعْمَالِ إِلَى اللهِ الصَّلاةُ عَلَى وَقْتِهَا»."</p>
+                <p>الصلاة عماد الدين وأول ما يحاسب عليه العبد، فحافظ عليها في أوقاتها.</p>
+                <span class="tip-source">صحيح البخاري ومسلم</span>
+            </div>
+        </section>
+
+        <section id="morning-azkar" class="section-content">
+            <h2>أذكار الصباح</h2>
+            <div class="azkar-list">
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">آية الكرسي - البقرة: 255</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الإخلاص</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الفلق</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الناس</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن الترمذي</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ أَنْتَ رَبِّي لا إِلَهَ إِلا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عهدك ووعدك ما استطعت، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لا يَغْفِرُ الذُّنُوبَ إِلا أَنْتَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة (سيد الاستغفار)</span>
+                    <span class="azkar-source">صحيح البخاري</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.**"
+                    </p>
+                    <span class="azkar-repetition">4 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.**"
+                    </p>
+                    <span class="azkar-repetition">7 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن ابن ماجه</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">مستدرك الحاكم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَكَلِمَةِ الْإِخْلَاصِ، وَدِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">مسند أحمد</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.**"
+                    </p>
+                    <span class="azkar-repetition">100 مرة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.**"
+                    </p>
+                    <span class="azkar-repetition">100 مرة (أو 10 مرات)</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات (للمساء)</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.**"
+                    </p>
+                    <span class="azkar-repetition">10 مرات</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: قراءة القرآن</h3>
+                <p>"قال رسول الله ﷺ: «اقْرَؤوا القرآنَ فإنَّه يأتي يومَ القيامةِ شفيعًا لأصحابِه»."</p>
+                <p>اجعل لك ورداً يومياً من القرآن الكريم، ففيه نور لقلبك وحياة لروحك.</p>
+                <span class="tip-source">صحيح مسلم</span>
+            </div>
+        </section>
+
+        <section id="evening-azkar" class="section-content">
+            <h2>أذكار المساء</h2>
+            <div class="azkar-list">
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">آية الكرسي - البقرة: 255</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الإخلاص</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الفلق</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سورة الناس</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن الترمذي</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أنت.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة (سيد الاستغفار)</span>
+                    <span class="azkar-source">صحيح البخاري</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أنت اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ.**"
+                    </p>
+                    <span class="azkar-repetition">4 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ.**"
+                    </p>
+                    <span class="azkar-repetition">7 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي، اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِي، وَعَنْ يَمِينِي، وَعَنْ شِمَالِي، وَمِنْ فَوْقِي، وَأَعُوذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن ابن ماجه</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">مستدرك الحاكم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ وَكَلِمَةِ الْإِخْلَاصِ، وَدِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَمِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">مسند أحمد</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.**"
+                    </p>
+                    <span class="azkar-repetition">100 مرة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.**"
+                    </p>
+                    <span class="azkar-repetition">100 مرة (أو 10 مرات)</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات (للمساء)</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ.**"
+                    </p>
+                    <span class="azkar-repetition">10 مرات</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل الذكر</h3>
+                <p>"قال رسول الله ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ»."</p>
+                <p>اجعل لسانك رطباً بذكر الله، ففيه حياة القلوب وراحة النفوس.</p>
+                <span class="tip-source">صحيح البخاري</span>
+            </div>
+        </section>
+
+        <section id="after-prayer-azkar" class="section-content">
+            <h2>أذكار بعد الصلاة</h2>
+            <div class="azkar-list">
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ، أَسْتَغْفِرُ اللَّهَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح البخاري</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ، وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**سُبْحَانَ اللَّهِ (33 مرة)، وَالْحَمْدُ لِلَّهِ (33 مرة)، وَاللَّهُ أَكْبَرُ (33 مرة).**"
+                    </p>
+                    <span class="azkar-repetition">33 مرة لكل واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ يُحْيِي وَيُمِيتُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.**"
+                    </p>
+                    <span class="azkar-repetition">10 مرات بعد صلاتي المغرب والفجر</span>
+                    <span class="azkar-source">مسند أحمد</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ، وَشُكْرِكَ، وَحُسْنِ عِبَادَتِكَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن أبي داود</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قُلْ هُوَ اللَّهُ أَحَدٌ**، **قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ**، **قُلْ أَعُوذُ بِرَبِّ النَّاسِ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة (بعد كل صلاة)</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة (بعد كل صلاة)</span>
+                    <span class="azkar-source">آية الكرسي - البقرة: 255</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل الصدقة</h3>
+                <p>"قال رسول الله ﷺ: «الصَّدَقَةُ تُطْفِئُ الْخَطِيئَةَ كَمَا يُطْفِئُ الْمَاءُ النَّارَ»."</p>
+                <p>لا تستصغر أي صدقة، فقد تكون سبباً في نجاتك وسعادتك في الدنيا والآخرة.</p>
+                <span class="tip-source">سنن الترمذي</span>
+            </div>
+        </section>
+
+        <section id="sleep-azkar" class="section-content">
+            <h2>أذكار النوم</h2>
+            <div class="azkar-list">
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**يجمع كفيه ثم ينفث فيهما فيقرأ: قُلْ هُوَ اللَّهُ أَحَدٌ، وقُلْ أَعُوذُ بِرَبِّ الْفَلَقِ، وقُلْ أَعُوذُ بِرَبِّ النَّاسِ، ثم يمسح بهما ما استطاع من جسده، يبدأ بهما على رأسه ووجهه وما أقبل من جسده.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">صحيح البخاري</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">آية الكرسي - البقرة: 255</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">البقرة: 285-286</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح البخاري</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ.**"
+                    </p>
+                    <span class="azkar-repetition">3 مرات</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**سُبْحَانَ اللَّهِ (33 مرة)، وَالْحَمْدُ لِلَّهِ (33 مرة)، وَاللَّهُ أَكْبَرُ (34 مرة).**"
+                    </p>
+                    <span class="azkar-repetition">عند النوم</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح البخاري ومسلم</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**قراءة سورة الملك.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">سنن الترمذي</span>
+                </div>
+                <div class="azkar-item">
+                    <p class="azkar-text">
+                        "**اللَّهُمَّ رَبَّ السَّمَاوَاتِ وَرَبَّ الْأَرْضِ وَرَبَّ الْعَرْشِ الْعَظِيمِ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، فَالِقَ الْحَبِّ وَالنَّوَى، وَمُنْزِلَ التَّوْرَاةِ وَالْإِكْرَاهِ وَالْفُرْقَانِ، أَعُوذُ بِكَ مِنْ شَرِّ كُلِّ دَابَّةٍ أَنْتَ آخِذٌ بِنَاصِيَتِهَا، اللَّهُمَّ أَنْتَ الْأَوَّلُ فَلَيْسَ قَبْلَكَ شَيْءٌ، وَأَنْتَ الْآخِرُ فَلَيْسَ بَعْدَكَ شَيْءٌ، وَأَنْتَ الظَّاهِرُ فَلَيْسَ فَوْقَكَ شَيْءٌ، وَأَنْتَ الْبَاطِنُ فَلَيْسَ دُونَكَ شَيْءٌ، اقْضِ عَنَّا الدَّيْنَ وَأَغْنِنَا مِنَ الْفَقْرِ.**"
+                    </p>
+                    <span class="azkar-repetition">مرة واحدة</span>
+                    <span class="azkar-source">صحيح مسلم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل الاستغفار</h3>
+                <p>"قال رسول الله ﷺ: «من لزم الاستغفار جعل الله له من كل ضيق مخرجاً، ومن كل هم فرجاً، ورزقه من حيث لا يحتسب»."</p>
+                <p>أكثر من الاستغفار، فإنه مفتاح للرزق والراحة وتفريج الكروب.</p>
+                <span class="tip-source">سنن أبي داود</span>
+            </div>
+        </section>
+
+        <section id="dua-relief" class="section-content">
+            <h2>أدعية تفريج الهم</h2>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم إني عبدك ابن عبدك ابن أمتك ناصيتي بيدك ماضٍ فيّ حكمك عدل فيّ قضاؤك أسألك بكل اسم هو لك سميت به نفسك أو أنزلته في كتابك أو علمته أحداً من خلقك أو استأثرت به في علم الغيب عندك أن تجعل القرآن ربيع قلبي ونور صدري وجلاء حزني وذهاب همي."</p>
+                    <span class="dua-source">صحيح الترغيب</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل، والبخل والجبن، وضلع الدين وغلبة الرجال."</p>
+                    <span class="dua-source">صحيح البخاري</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"لا إله إلا أنت سبحانك إني كنت من الظالمين."</p>
+                    <span class="dua-source">سنن الترمذي</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"يا حي يا قيوم برحمتك أستغيث."</p>
+                    <span class="dua-source">مستدرك الحاكم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: التوكل على الله</h3>
+                <p>"قال رسول الله ﷺ: «لو أنكم توكلتم على الله حق توكله، لرزقكم كما يرزق الطير، تغدو خماصاً وتروح بطاناً»."</p>
+                <p>ثق بربك وتوكل عليه في كل أمورك، فهو وحده الرزاق المدبر.</p>
+                <span class="tip-source">سنن الترمذي</span>
+            </div>
+        </section>
+
+        <section id="dua-healing" class="section-content">
+            <h2>أدعية الشفاء</h2>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم رب الناس أذهب الباس، اشفِ أنت الشافي، لا شفاء إلا شفاؤك، شفاءً لا يغادر سقماً."</p>
+                    <span class="dua-source">صحيح البخاري ومسلم</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"أعوذ بكلمات الله التامات من شر ما خلق."</p>
+                    <span class="dua-source">صحيح مسلم</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"بسم الله أرقيك، من كل شيء يؤذيك، من شر كل نفس أو عين حاسد، الله يشفيك، بسم الله أرقيك."</p>
+                    <span class="dua-source">صحيح مسلم</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"أسأل الله العظيم، رب العرش العظيم، أن يشفيك." (تُقال 7 مرات للمريض)</p>
+                    <span class="dua-source">سنن أبي داود والترمذي</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: شكر النعم</h3>
+                <p>"قال الله تعالى: ﴿لَئِن شَكَرۡتُمۡ لَأَزِيدَنَّكُمۡۖ﴾ [إبراهيم: ٧]"</p>
+                <p>الشكر يزيد النعم ويبارك فيها. احمد الله على كل حال، في السراء والضراء.</p>
+                <span class="tip-source">سورة إبراهيم - آية ٧</span>
+            </div>
+        </section>
+
+        <section id="dua-sustenance" class="section-content">
+            <h2>أدعية الرزق</h2>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم رب السماوات السبع ورب العرش العظيم اقض عنا الدين وأغننا من الفقر."</p>
+                    <span class="dua-source">سنن الترمذي</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك."</p>
+                    <span class="dua-source">سنن الترمذي</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم إني أعوذ بك من الفقر، والقلة، والذلة، وأعوذ بك أن أظلم أو أُظلم."</p>
+                    <span class="dua-source">سنن أبي داود</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"سبحان الله وبحمده سبحان الله العظيم، أستغفر الله."</p>
+                    <span class="dua-source">مستدرك الحاكم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: الصبر مفتاح الفرج</h3>
+                <p>"قال الله تعالى: ﴿وَبَشِّرِ الصَّابِرِينَ﴾ [البقرة: ١٥٥]"</p>
+                <p>الصبر على البلاء والشدائد يفتح أبواب الفرج واليُسر، فكن صبورًا واحتسب.</p>
+                <span class="tip-source">سورة البقرة - آية ١٥٥</span>
+            </div>
+        </section>
+
+        <section id="dua-repentance" class="section-content">
+            <h2>أدعية التوبة</h2>
+            <div class="dua-list">
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت."</p>
+                    <span class="dua-source">صحيح البخاري (سيد الاستغفار)</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"رب اغفر لي خطيئتي وجهلي وإسرافي في أمري كله وما أنت أعلم به مني."</p>
+                    <span class="dua-source">صحيح البخاري</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم اغفر لي، وارحمني، واهدني، وعافني، وارزقني."</p>
+                    <span class="dua-source">صحيح مسلم</span>
+                </div>
+                <div class="dua-item">
+                    <p class="dua-text">"اللهم لك أسلمت، وبك آمنت، وعليك توكلت، وإليك أنبت، وبك خاصمت، وإليك حاكمت، فاغفر لي ما قدمت وما أخرت وما أسررت وما أعلنت وما أنت أعلم به مني، أنت المقدم وأنت المؤخر لا إله إلا أنت."</p>
+                    <span class="dua-source">صحيح البخاري ومسلم</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل الدعاء</h3>
+                <p>"قال رسول الله ﷺ: «الدُّعاءُ هو العِبادةُ»."</p>
+                <p>ارفع يديك إلى الله في كل وقت وحين، فالدعاء من أعظم العبادات التي يحبها الله.</p>
+                <span class="tip-source">سنن الترمذي</span>
+            </div>
+        </section>
+
+        <section id="istikharah" class="section-content">
+            <h2>دعاء الاستخارة وكيفية صلاتها</h2>
+            <div class="istikharah-section">
+                <h3>دعاء الاستخارة</h3>
+                <p class="istikharah-text">
+                    "اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك، وأسألك من فضلك العظيم، فإنك تقدر ولا أقدر، وتعلم ولا أعلم، وأنت علام الغيوب، اللهم إن كنت تعلم أن هذا الأمر (هنا تذكر حاجتك) خير لي في ديني ومعاشي وعاقبة أمري فاقدره لي ويسره لي ثم بارك لي فيه، وإن كنت تعلم أن هذا الأمر شر لي في ديني ومعاشي وعاقبة أمري فاصرفه عني واصرفني عنه واقدر لي الخير حيث كان ثم رضني به."
+                </p>
+                <h3>كيفية صلاة الاستخارة</h3>
+                <ol class="istikharah-steps">
+                    <li>
+                        <strong>النية:</strong> تنوي صلاة الاستخارة قبل الشروع فيها.
+                    </li>
+                    <li>
+                        <strong>صلاة ركعتين:</strong> تصلي ركعتين من غير الفريضة، يسن قراءة سورة الكافرون في الركعة الأولى بعد الفاتحة، وسورة الإخلاص في الركعة الثانية بعد الفاتحة.
+                    </li>
+                    <li>
+                        <strong>الدعاء بعد التسليم:</strong> بعد الانتهاء من الصلاة والتسليم، ترفع يديك وتدعو بدعاء الاستخارة المذكور أعلاه.
+                    </li>
+                    <li>
+                        <strong>تحديد الأمر:</strong> عند قول "(هنا تذكر حاجتك)" تذكر الأمر الذي تريد الاستخارة فيه بوضوح، مثل: "السفر إلى بلد كذا" أو "الزواج من فلانة" أو "العمل في الوظيفة الفلانية".
+                    </li>
+                    <li>
+                        <strong>الرضا بما يقدره الله:</strong> بعد الدعاء، اترك الأمر لله، فإنه سييسر لك ما فيه الخير ويصرف عنك ما فيه الشر، ولا تصر على رأي معين، بل أرض بما يقدره الله لك.
+                    </li>
+                    <li>
+                        <strong>لا تشترط رؤيا:</strong> ليس شرطًا أن ترى رؤيا أو تسمع صوتًا، بل انظر إلى انشراح صدرك للأمر أو انقباضه، وإلى التيسير أو التعسير الذي يحدث لك بعد الاستخارة.
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section-content">
+            <div class="tip-box">
+                <h3>نصيحة: فضل قيام الليل</h3>
+                <p>"قال رسول الله ﷺ: «عليكم بقيام الليل، فإنه دأب الصالحين قبلكم، وهو قربة إلى ربكم، ومكفرة للسيئات، ومنهاة عن الإثم، ومطردة للداء عن الجسد»."</p>
+                <p>لا تحرم نفسك لذة مناجاة الله في جوف الليل، ففيها القرب والصفاء.</p>
+                <span class="tip-source">سنن الترمذي</span>
+            </div>
+        </section>
+
+        <section id="quran-local" class="section-content">
+            <h2>القرآن الكريم (ملاحظة هامة)</h2>
+            <div class="quran-container">
+                <h3>ملاحظة هامة حول القرآن الكريم بدون إنترنت:</h3>
+                <p>لكي يكون هذا الموقع يعمل بشكل **كامل بدون الحاجة للإنترنت**، فإن عرض القرآن الكريم بشكل تفاعلي يتطلب إما تحميل ملفات ضخمة جداً (قد تصل لمئات الميغابايت) أو الاتصال بموقع خارجي (مثل <code>quran.com</code>) وهذا يتعارض مع مبدأ عدم الحاجة للإنترنت.</p>
+                <p>لذلك، لتصفح القرآن الكريم في وضع عدم الاتصال بالإنترنت، ننصح بالآتي:</p>
+                <ul>
+                    <li>الاعتماد على **مصحف ورقي** أو **تطبيق قرآن كريم** مثبت على جهازك (الجوال أو الكمبيوتر اللوحي) لا يتطلب اتصالاً بالإنترنت.</li>
+                    <li>هذه الطريقة تضمن لك قراءة القرآن كاملاً بأفضل شكل ممكن في أي مكان وزمان.</li>
+                </ul>
+                <p><strong>عند توفر الإنترنت، يمكنك زيارة المواقع الموثوقة:</strong></p>
+                <ul>
+                    <li><a href="https://quran.com" target="_blank" rel="noopener noreferrer" style="color: #2C3E50; text-decoration: none; font-weight: bold;">موقع القرآن الكريم - quran.com</a></li>
+                    <li><a href="https://quran.ksu.edu.sa" target="_blank" rel="noopener noreferrer" style="color: #2C3E50; text-decoration: none; font-weight: bold;">مصحف المدينة النبوية - quran.ksu.edu.sa</a></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 موقع عبدالله الإسلامي. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    
+<script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
